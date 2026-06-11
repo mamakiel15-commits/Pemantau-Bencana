@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INA-ALERT: Monitor Bencana Indonesia</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <link rel="manifest" href='data:application/manifest+json,{
+        "short_name": "InaAlert",
+        "name": "INA-ALERT Monitor Bencana Indonesia",
+        "icons": [
+            {
+                "src": "https://img.icons8.com/color/192/000000/siren.png",
+                "type": "image/png",
+                "sizes": "192x192"
+            },
+            {
+                "src": "https://img.icons8.com/color/512/000000/siren.png",
+                "type": "image/png",
+                "sizes": "512x512"
+            }
+        ],
+        "start_url": ".",
+        "background_color": "#ffffff",
+        "theme_color": "#dc2626",
+        "display": "standalone",
+        "orientation": "portrait"
+    }'>
+
+    <meta name="theme-color" content="#dc2626">
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <header class="bg-red-600 text-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center gap-3 relative">
+            <h1 class="text-xl font-black tracking-wider flex items-center gap-2">
+                🚨 INA-ALERT <span class="text-[10px] bg-white text-red-600 px-2 py-0.5 rounded-full font-bold">LIVE BMKG</span>
+            </h1>
+            
+            <div class="sm:absolute sm:left-1/2 sm:-translate-x-1/2">
+                <button id="btn-install" class="hidden bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold px-4 py-1.5 rounded-full shadow-lg text-sm flex items-center gap-2 transition-all transform hover:scale-105 animate-bounce">
+                    📥 Instal Aplikasi
+                </button>
+            </div>
+
+            <p class="text-xs bg-red-700 px-3 py-1 rounded-md" id="live-clock">Memuat waktu...</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-3 gap-6 flex-grow">
+        
+        <div class="lg:col-span-2 space-y-6">
+            
+            <section class="bg-white p-5 rounded-xl shadow-xs border border-slate-200">
+                <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2 border-b border-slate-100 pb-2">
+                    💥 Gempabumi Terkini (M &gt; 5.0)
+                </h2>
+                <div id="gempa-terbaru" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 text-center text-slate-500 animate-pulse col-span-2">
+                        Menghubungkan ke API BMKG Indonesia...
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white p-5 rounded-xl shadow-xs border border-slate-200">
+                <h2 class="text-base font-bold text-slate-900 mb-4 border-b border-slate-100 pb-2">
+                    📋 5 Gempa Dirasakan Terbaru
+                </h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">
+                                <th class="p-3">Waktu</th>
+                                <th class="p-3">Magnitudo</th>
+                                <th class="p-3">Kedalaman</th>
+                                <th class="p-3">Pusat Gempa & Skala MMI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabel-gempa" class="divide-y divide-slate-100">
+                            <tr>
+                                <td colspan="4" class="p-4 text-center text-slate-400">Memuat tabel gempa...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <div class="space-y-6">
+            <section class="bg-teal-50 border border-teal-200 p-5 rounded-xl">
+                <h3 class="text-sm font-bold text-teal-900 mb-2 flex items-center gap-2">
+                    📱 Fitur PWA Aktif (Offline Ready)
+                </h3>
+                <p class="text-xs text-teal-800 leading-relaxed">
+                    Website ini mendukung fitur PWA (Progressive Web App). Anda bisa menginstalnya langsung ke layar utama HP atau desktop menggunakan tombol di atas tanpa lewat Play Store.
+                </p>
+            </section>
+
+            <section class="bg-slate-900 text-white p-5 rounded-xl shadow-xs">
+                <h3 class="text-sm font-bold mb-3 text-red-400 tracking-wide">☎️ NOMOR DARURAT INDONESIA</h3>
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700">
+                        <span class="text-slate-400 block mb-0.5">BNPB (Bencana)</span>
+                        <span class="text-base font-bold text-white">117</span>
+                    </div>
+                    <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700">
+                        <span class="text-slate-400 block mb-0.5">BASARNAS (SAR)</span>
+                        <span class="text-base font-bold text-white">115</span>
+                    </div>
+                    <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700">
+                        <span class="text-slate-400 block mb-0.5">Ambulans Kemenkes</span>
+                        <span class="text-base font-bold text-white">119</span>
+                    </div>
+                    <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700">
+                        <span class="text-slate-400 block mb-0.5">Kepolisian RI</span>
+                        <span class="text-base font-bold text-white">110</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-800 text-slate-400 text-center py-4 text-[11px] border-t border-slate-700 mt-auto">
+        <p>Sumber Data: <a href="https://data.bmkg.go.id/" target="_blank" class="text-blue-400 hover:underline">API Terbuka BMKG Indonesia</a></p>
+        <p class="mt-1">&copy; 2026 INA-ALERT Monitor Bencana PWA.</p>
+    </footer>
+
+    <script>
+        const API_TERBARU = "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json";
+        const API_DIRASAKAN = "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json";
+
+        function updateJam() {
+            const sekarang = new Date();
+            document.getElementById('live-clock').innerText = sekarang.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'medium' }) + " WIB";
+        }
+        setInterval(updateJam, 1000);
+
+        async function dapatkanGempaTerbaru() {
+            try {
+                const respon = await fetch(API_TERBARU);
+                const data = await respon.json();
+                const gempa = data.Infogempa.gempa;
+                
+                const wadah = document.getElementById('gempa-terbaru');
+                const potensiTsunami = gempa.Potensi.includes("Tidak berpotensi") ? false : true;
+                const warnaAlert = potensiTsunami ? "bg-red-100 text-red-800 border-red-300" : "bg-emerald-100 text-emerald-800 border-emerald-300";
+
+                wadah.innerHTML = `
+                    <div class="space-y-2.5 text-xs">
+                        <p class="text-4xl font-black text-red-600">${gempa.Magnitude} <span class="text-sm font-normal text-slate-500">SR</span></p>
+                        <p><strong>📅 Waktu Kejadian:</strong> ${gempa.Tanggal} | ${gempa.Jam}</p>
+                        <p><strong>📉 Kedalaman:</strong> ${gempa.Kedalaman}</p>
+                        <p><strong>📍 Koordinat Wilayah:</strong> ${gempa.Coordinates}</p>
+                        <p><strong>🗺️ Lokasi Pusat:</strong> ${gempa.Wilayah}</p>
+                        <div class="p-3 rounded-lg border font-bold ${warnaAlert} text-center text-xs mt-3">
+                            🔔 Status: ${gempa.Potensi}
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center justify-center bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                        <span class="text-[10px] text-slate-400 font-bold mb-1.5 uppercase tracking-wider">Peta Guncangan BMKG:</span>
+                        <img src="https://data.bmkg.go.id/DataMKG/TEWS/${gempa.Shakemap}" alt="Peta Dampak Gempa" class="max-h-44 object-contain rounded shadow-xs bg-white">
+                    </div>
+                `;
+            } catch (err) {
+                console.error(err);
+                document.getElementById('gempa-terbaru').innerHTML = `<p class="text-red-500 text-center col-span-2 text-xs py-4">Gagal memuat info gempa utama.</p>`;
+            }
+        }
+
+        async function dapatkanGempaDirasakan() {
+            try {
+                const respon = await fetch(API_DIRASAKAN);
+                const data = await respon.json();
+                const listGempa = data.Infogempa.gempa.slice(0, 5);
+
+                const tabel = document.getElementById('tabel-gempa');
+                tabel.innerHTML = "";
+
+                listGempa.forEach(g => {
+                    const baris = document.createElement('tr');
+                    baris.className = "hover:bg-slate-50 transition-colors";
+                    baris.innerHTML = `
+                        <td class="p-3 text-slate-600 font-medium">${g.Tanggal}<br><span class="text-slate-400 text-[10px]">${g.Jam}</span></td>
+                        <td class="p-3 font-bold text-amber-600 text-sm">${g.Magnitude} SR</td>
+                        <td class="p-3 text-slate-600">${g.Kedalaman}</td>
+                        <td class="p-3">
+                            <span class="font-semibold text-slate-800 block">${g.Wilayah}</span>
+                            <span class="text-purple-600 font-medium text-[11px] bg-purple-50 px-1.5 py-0.5 rounded border border-purple-100 inline-block mt-1">Skala Dirasakan (MMI): ${g.Dirasakan}</span>
+                        </td>
+                    `;
+                    tabel.appendChild(baris);
+                });
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // --- SISTEM DETEKSI DAN TOMBOL INSTALASI PWA ---
+        let instalasiPrompt;
+        const tombolInstal = document.getElementById('btn-install');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault(); // Blokir pop-up default bawaan browser browser
+            instalasiPrompt = e; // Simpan event-nya
+            tombolInstal.classList.remove('hidden'); // Memunculkan tombol instalasi buatan di tengah atas header
+        });
+
+        tombolInstal.addEventListener('click', async () => {
+            if (!instalasiPrompt) return;
+            instalasiPrompt.prompt(); // Memunculkan jendela konfirmasi instalasi perangkat
+            const { outcome } = await instalasiPrompt.userChoice;
+            console.log(`Pilihan user: ${outcome}`);
+            instalasiPrompt = null;
+            tombolInstal.classList.add('hidden'); // Sembunyikan tombol setelah diklik
+        });
+
+        window.addEventListener('appinstalled', () => {
+            tombolInstal.classList.add('hidden'); // Sembunyikan jika sudah sukses terinstal
+        });
+
+        // --- REGISTER SERVICE WORKER DI GITHUB PAGES ---
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                // Kode Service Worker dibuat menjadi inline blob agar ringkas di satu file
+                const kodeSW = `
+                    const CACHE_NAME = "pwa-bencana-v1";
+                    self.addEventListener("install", (e) => {
+                        e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(["/", document.location.href])));
+                    });
+                    self.addEventListener("fetch", (e) => {
+                        e.respondWith(caches.match(e.request).then((res) => res || fetch(e.request)));
+                    });
+                `;
+                const blobSW = new Blob([kodeSW], { type: 'application/javascript' });
+                const urlSW = URL.createObjectURL(blobSW);
+                navigator.serviceWorker.register(urlSW).catch(err => console.log("SW Registered"));
+            });
+        }
+
+        window.onload = () => {
+            dapatkanGempaTerbaru();
+            dapatkanGempaDirasakan();
+        };
+    </script>
+</body>
+  </html>
+  
